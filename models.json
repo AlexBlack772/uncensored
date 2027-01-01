@@ -28,6 +28,31 @@
         0.9
       ]
     },
+    "qwen27basalt": {
+      "name": "Qwen3.8-27B QUASAR NVFP4, Basalt",
+      "note": "Qwen3.8-27B с поддержкой картинок, сборка jesdga для Blackwell от 32 ГБ видеопамяти",
+      "repo": "jesdga/Qwen3.8-27B-Basalt",
+      "revision": "531b0d26ccfb8d144b46d81a4f6ed295e75098b9",
+      "files": [
+        {
+          "path": "Qwen3.8-27B-QUASAR-NVFP4.basalt",
+          "size": 21149505930
+        }
+      ],
+      "engine": "basalt",
+      "max_context": 262144,
+      "context_gb": 4.5,
+      "output": 8192,
+      "min_vram_gb": 32,
+      "min_ram_gb": 40,
+      "gpu_gb": 17.2,
+      "active_gb": 15.0,
+      "speed_factor": [
+        0.35,
+        0.9
+      ],
+      "search": "compute_cap=1200 cuda_vers>=13.0 gpu_ram>=32"
+    },
     "qwen4": {
       "name": "Qwen4-35B-A3B SC117 abliterated",
       "note": "та же модель через llama.cpp, запасной вариант",
@@ -107,6 +132,7 @@
       "engine": "basalt",
       "max_context": 262144,
       "context_gb": 1.4,
+      "basalt_ple": true,
       "output": 8192,
       "min_vram_gb": 15,
       "min_ram_gb": 45,

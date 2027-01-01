@@ -424,6 +424,7 @@ def startup(name, deadline, context=CONTEXT, parallel=1):
         '__ALIAS__': name,
         '__PORT__': REMOTE_PORT,
         '__ENGINE__': model.get('engine', 'llama'),
+        '__BASALT_PLE__': int(bool(model.get('basalt_ple'))),
     }.items():
         script = script.replace(mark, str(value))
     return script

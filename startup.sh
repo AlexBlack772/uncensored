@@ -112,8 +112,12 @@ if [ "__ENGINE__" = basalt ]; then
   waiter=$!
   echo "$(date -u) Starting Basalt"
   serve() { bin/basalt serve --model "/workspace/weights/$first" --alias __ALIAS__ --host 127.0.0.1 --port __PORT__ --gpu 0 --max-context __CONTEXT__ --max-running __PARALLEL__ --kv int8 --vision dynamic "$@"; }
-  # Locking the n-gram table in RAM is faster but a container may forbid it.
-  serve --ple-io ram || { echo "$(date -u) Stopped. Trying without the table in RAM."; serve --ple-io direct; } || true
+  if [ __BASALT_PLE__ -eq 1 ]; then
+    # Locking the n-gram table in RAM is faster but a container may forbid it.
+    serve --ple-io ram || { echo "$(date -u) Stopped. Trying without the table in RAM."; serve --ple-io direct; } || true
+  else
+    serve || true
+  fi
   kill "$waiter" 2>/dev/null || true
   echo "$(date -u) Basalt stopped. The machine is still paid for: destroy it or wait for the timer."
   exit
